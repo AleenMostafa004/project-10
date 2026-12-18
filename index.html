@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DropLive | Share Your Files</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">
+          <h2>Drop<span>Live</span></h2>
+        </div>
+
+        <nav class="navigation">
+          <a href="#" class="active">Home</a>
+          <a href="#files-container">My Files</a>
+          <a href="#">Favorites</a>
+          <a href="#">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#">Help</a>
+          <a href="#">Logout</a>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Welcome to DropLive</h1>
+            <p>Upload and manage your files easily.</p>
+          </div>
+
+          <div class="online-status">
+            <span class="online-dot"></span>
+            <span id="online-count">0 online</span>
+          </div>
+        </header>
+
+        <section class="upload-section">
+          <div class="upload-box">
+            <div class="upload-icon">↑</div>
+
+            <img id="image-preview" alt="Selected image preview" />
+
+            <h2>Upload Your File</h2>
+            <p>Choose a file or drag and drop it here.</p>
+
+            <input
+              type="file"
+              id="file-input"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            />
+
+            <button type="button" id="choose-file-btn">Choose File</button>
+
+            <p id="file-name">No file selected</p>
+            <small>JPG, PNG, WEBP · Maximum size: 5MB</small>
+          </div>
+
+          <div class="upload-form">
+            <h2>File Information</h2>
+
+            <form id="upload-form">
+              <label for="title">File Title</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Enter file title"
+                required
+              />
+
+              <label for="description">Description</label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Enter file description..."
+                required
+              ></textarea>
+
+              <label for="extraData">Extra Information</label>
+              <input
+                type="text"
+                id="extraData"
+                name="extraData"
+                placeholder="Enter extra information"
+                required
+              />
+
+              <button type="submit" id="upload-btn">Upload File</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="files-section">
+          <div class="section-header">
+            <div>
+              <h2>My Files</h2>
+              <p>Manage your uploaded files.</p>
+            </div>
+
+            <select id="sort-files">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+
+          <div class="files-container" id="files-container">
+            <p class="empty-message">Loading files...</p>
+          </div>
+
+          <footer class="creator-footer">
+            <p>
+              <span>♥</span> by
+              <strong>Eng. Aleen Mostafa</strong>
+            </p>
+          </footer>
+        </section>
+      </main>
+
+      <aside class="activity-sidebar">
+        <h2>Recent Activity</h2>
+
+        <div id="activity-list">
+          <p>No recent activity yet.</p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
